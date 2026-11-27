@@ -4,7 +4,7 @@ Donate link: https://ylefebvre.github.io/wordpress-plugins/link-library/
 Tags: link, list, directory, page, library
 Requires at least: 5.9
 Tested up to: 7.1
-Stable tag: 7.10.7
+Stable tag: 7.10.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,9 @@ In addition to specifying a library, categories to be displayed can be specified
 Further configuration is available under the Link Library Settings panel.
 
 == Changelog ==
+
+= 7.10.8 =
+* Fixed potential security issues
 
 = 7.10.7 =
 * Fix to prevent load of google recaptcha when using easycaptcha
@@ -421,7 +424,7 @@ Further configuration is available under the Link Library Settings panel.
 = 7.1.8 =
 * Fix to only make clear: both div display after categories when rendering category list using block editor
 
-= 7.1.7 = 
+= 7.1.7 =
 * Fix to make RSS feed only accessible when option to publish it is actually checked
 
 = 7.1.6 =
