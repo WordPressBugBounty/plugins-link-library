@@ -3,7 +3,7 @@
 Plugin Name: Link Library
 Plugin URI: https://ylefebvre.github.io/wordpress-plugins/link-library/
 Description: Display links on pages with a variety of options
-Version: 7.10.8
+Version: 7.10.9
 Author: Yannick Lefebvre
 Author URI: http://ylefebvre.github.io/
 Text Domain: link-library
@@ -2580,9 +2580,9 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			$category_list_override = ( !empty( $instance['cat_list_override'] ) ? esc_attr( $instance['cat_list_override'] ) : '' );
 
 			// Display widget title
-			echo esc_html( $before_widget . $before_title );
-			echo esc_html( apply_filters( 'widget_title', $widget_title ) );
-			echo esc_html( $after_title );
+			echo $before_widget . $before_title;
+			echo apply_filters( 'widget_title', $widget_title );
+			echo $after_title;
 
 			$shortcode_string = '[link-library settings="' . $selected_library . '"';
 
@@ -2594,7 +2594,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 
 			echo do_shortcode( $shortcode_string );
 
-			echo esc_html( $after_widget );
+			echo $after_widget;
 		}
 	}
 
