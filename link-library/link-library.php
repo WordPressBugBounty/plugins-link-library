@@ -3,7 +3,7 @@
 Plugin Name: Link Library
 Plugin URI: https://ylefebvre.github.io/wordpress-plugins/link-library/
 Description: Display links on pages with a variety of options
-Version: 7.10.10
+Version: 7.10.11
 Author: Yannick Lefebvre
 Author URI: http://ylefebvre.github.io/
 Text Domain: link-library
@@ -1951,7 +1951,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			$linklibraryoutput .= RenderLinkLibrary( $linkcount, $this, $genoptions, $options, intval( $settings ), false, 0, 0, true, false );
 
 			if ( isset( $_POST['ajaxupdate'] ) ) {
-				echo esc_html( $linklibraryoutput );
+				echo $linklibraryoutput;
 
 				if ( $genoptions['debugmode'] ) {
 					echo "\n<!-- Execution Time: " . esc_html( microtime( true ) - $mainoutputstarttime ) . "-->\n";

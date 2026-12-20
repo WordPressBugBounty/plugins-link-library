@@ -17,7 +17,7 @@ function rss_library_display_pagination( $previouspagenumber, $nextpagenumber, $
 		if ( 1 != $pagenumber ) {
 			$paginationoutput .= '<span class="previousnextactive">';
 
-			$argumentarray = array( 'rsslibrarypage' => $previouspagenumber ); 
+			$argumentarray = array( 'rsslibrarypage' => $previouspagenumber );
 			$targetaddress = esc_url( add_query_arg( $argumentarray ), '/' . $wp->request );
 
 			$paginationoutput .= '<a href="' . $targetaddress . '">' . esc_html__( 'Previous', 'link-library' ) . '</a>';
@@ -37,7 +37,7 @@ function rss_library_display_pagination( $previouspagenumber, $nextpagenumber, $
 					$paginationoutput .= '<span class="selectedpage">';
 				}
 
-				$argumentarray = array( 'rsslibrarypage' => $counter ); 
+				$argumentarray = array( 'rsslibrarypage' => $counter );
 			$targetaddress = esc_url( add_query_arg( $argumentarray ), '/' . $wp->request );
 
 				$paginationoutput .= '<a href="' . $targetaddress . '">' . $counter . '</a>';
@@ -57,7 +57,7 @@ function rss_library_display_pagination( $previouspagenumber, $nextpagenumber, $
 		if ( $pagenumber != $numberofpages ) {
 			$paginationoutput .= '<span class="previousnextactive">';
 
-			$argumentarray = array( 'rsslibrarypage' => $nextpagenumber ); 
+			$argumentarray = array( 'rsslibrarypage' => $nextpagenumber );
 			$targetaddress = esc_url( add_query_arg( $argumentarray ), '/' . $wp->request );
 
 			$paginationoutput .= '<a href="' . $targetaddress . '">' . esc_html__( 'Next', 'link-library' ) . '</a>';
@@ -199,7 +199,7 @@ function RenderRSSLibrary( $LLPluginClass, $generaloptions, $libraryoptions, $se
 							'field' => 'id',
 							'terms' => $tag_array,
 						);
-					}					
+					}
 				}
 
 				if ( !empty( $excludetaglist_cpt ) ) {
@@ -321,7 +321,7 @@ function RenderRSSLibrary( $LLPluginClass, $generaloptions, $libraryoptions, $se
 									if ( $current_link_simplepie_objects ) {
 										foreach ( $current_link_simplepie_objects as $index => $item ) {
 											$new_rss_item = array();
-											
+
 											$new_rss_item['pub_timestamp'] = strtotime( $item->get_date( 'F j, Y, g:i a' ) );
 											$new_rss_item['site_name'] = $linkitem['link_name'];
 											$new_rss_item['permalink'] = $item->get_permalink();
@@ -329,20 +329,20 @@ function RenderRSSLibrary( $LLPluginClass, $generaloptions, $libraryoptions, $se
 											$new_rss_item['description'] = wp_trim_words( $item->get_description(), $rsslibrarymaxwordsitem );
 											$new_rss_item['category_name'] = $linkitem['category_name'];
 
-											$current_link_array_items[] = $new_rss_item;														
+											$current_link_array_items[] = $new_rss_item;
 										}
 									}
-								} 
+								}
 
 								set_transient( 'RSSLibraryLink' . get_the_ID() . 'RSSItems', $current_link_array_items, $rsscachedelay );
-							} 
+							}
 
 							if ( !empty( $current_link_array_items ) ) {
 								foreach( $current_link_array_items as $array_item ) {
 									$rss_array_items[] = $array_item;
 								}
-							}							
-							
+							}
+
 							if ( true == $debugmode ) {
 								$current_cat_output .= "\n<!-- Time to render RSS Feed section of link id " . $linkitem['proper_link_id'] . ': ' . ( microtime( true ) - $starttimerssfeed ) . " --> \n";
 							}
@@ -389,8 +389,8 @@ function RenderRSSLibrary( $LLPluginClass, $generaloptions, $libraryoptions, $se
 			$current_page = intval( $_GET['rsslibrarypage'] );
 		} else {
 			$current_page = 1;
-		}	
-		
+		}
+
 		$item_number = 0;
 		foreach( $rss_array_items as $rss_array_item ) {
 			$item_number++;
@@ -400,7 +400,7 @@ function RenderRSSLibrary( $LLPluginClass, $generaloptions, $libraryoptions, $se
 
 				if ( $item_number <= $first_item || $item_number > $last_item ) {
 					continue;
-				}				
+				}
 			}
 			$template = stripslashes( $rsslibrarytemplate );
 			$template = str_replace( '[link_category]', $rss_array_item['category_name'], $template );
@@ -409,12 +409,12 @@ function RenderRSSLibrary( $LLPluginClass, $generaloptions, $libraryoptions, $se
 			$template = str_replace( '[rss_item_date]', date( get_option('date_format'), $rss_array_item['pub_timestamp'] ), $template );
 			$template = str_replace( '[rss_item_time]', date( get_option('time_format'), $rss_array_item['pub_timestamp'] ), $template );
 			$template = str_replace( '[rss_item_content]', $rss_array_item['description'], $template );
-			$output .= $template;			
+			$output .= $template;
 		}
 
 		if ( $rsslibrarypagination ) {
 			$number_of_rss_items = count( $rss_array_items );
-			$number_of_pages = ceil( $number_of_rss_items / $rsslibrarypaginationnb );					
+			$number_of_pages = ceil( $number_of_rss_items / $rsslibrarypaginationnb );
 
 			$output .= rss_library_display_pagination( $current_page - 1, $current_page + 1, $number_of_pages, $current_page );
 		}
