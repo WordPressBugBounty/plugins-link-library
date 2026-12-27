@@ -85,7 +85,7 @@ function RenderLinkLibraryAddLinkButton( $LLPluginClass, $generaloptions, $libra
 	} else {
 		$output .= "\tjQuery('#submitnewlink').colorbox({href:'" . esc_url( $popup_link ) . "', opacity: 0.3, iframe:true, width:'90%', height:'90%'});";
 	}
-	
+
 	$output .= "});";
 	$output .= "</script>";
 
@@ -110,20 +110,20 @@ function link_library_link_submission_popup_form( $LLPluginClass ) {
 	<head>
 	<link rel="stylesheet" type="text/css" media="screen" href="<?php echo esc_url( get_stylesheet_uri() ); ?>" />
 
-	<?php 
+	<?php
 		if ( isset( $genoptions['fullstylesheet'] ) ) {
 			echo "<style id='LinkLibraryStyle' type='text/css'>\n";
 			echo esc_html( stripslashes( $genoptions['fullstylesheet'] ) );
 			echo "</style>\n";
 		}
 	?>
-	
+
 	</head>
 	<body style="margin: 10%">
 	<?php echo esc_html( RenderLinkLibraryAddLinkForm( $LLPluginClass, $genoptions, $options, $settings, 'link-library-addlink' ) ); ?>
 	</body>
 
-	<?php 
+	<?php
 }
 
 function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $libraryoptions, $settings, $code ) {
@@ -360,12 +360,12 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 						if ( empty( $linknamelabel ) ) {
 							$linknamelabel = esc_html__( 'Link name', 'link-library' );
 						}
-				
+
 						$output .= '<tr><th><label for="link_name">' . $linknamelabel . '</label></th><td ';
 						if ( !empty( $linknametooltip ) ) {
 							$output .= 'class="lltooltip" title="' . $linknametooltip . '"';
 						}
-				
+
 						$output .= '><input data-validation="required length" data-validation-length="max1024" data-validation-error-msg-required="' . esc_html__( 'Required field', 'link-library' ) . '" type="text" name="link_name" id="link_name" value="' . ( isset( $captureddata['link_name'] ) ? esc_html( stripslashes( $captureddata['link_name'] ), '1' ) : '') . "\" /></td></tr>\n";
 					break;
 					case 2: 	//------------------ Link Address --------------------
@@ -373,60 +373,60 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 							if ( empty( $linkaddrlabel ) ) {
 								$linkaddrlabel = esc_html__( 'Link address', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th><label for="link_url">' . $linkaddrlabel . '</label></th><td ';
-				
+
 							if ( !empty( $linkaddrtooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linkaddrtooltip . '"';
 							}
-				
+
 							$output .= '><input ';
 							if ( !$addlinknoaddress ) {
 								$output .= 'data-validation="required url length" data-validation-length="max1024" data-validation-error-msg-required="' . esc_html__( 'Required field, URL', 'link-library' ) . '" ';
 							}
 							$output .= 'type="text" name="link_url" id="link_url" value="' . ( isset( $captureddata['link_url'] ) ? esc_html( stripslashes( $captureddata['link_url'] ), '1') : $linkaddrdefvalue ) . "\" /></td></tr>\n";
 						}
-					break; 
+					break;
 					case 3:     //------------------ Link File --------------------
 						if ( $showaddlinkfile == 'show' ) {
 							if ( empty( $linkfilelabel ) ) {
 								$linkfilelabel = esc_html__( 'Link File', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th><label for="linkfile">' . $linkfilelabel . '</label></th><td ';
-				
+
 							if ( !empty( $linkfiletooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linkfiletooltip . '"';
 							}
-				
+
 							$output .= '>';
 							$output .= '<input type="file" name="linkfile" id="linkfile" data-validation="required" data-validation-error-msg-required="' . esc_html__( 'Need to upload a file', 'link-library' ) . '">';
-				
+
 							$output .= "</td></tr>\n";
 						}
 					break;
-					case 4:      //------------------ Link RSS --------------------         
+					case 4:      //------------------ Link RSS --------------------
 						if ( 'show' == $showaddlinkrss || 'required' == $showaddlinkrss) {
 							if ( empty( $linkrsslabel ) ) {
 								$linkrsslabel = esc_html__( 'Link RSS', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th><label for="link_rss">' . $linkrsslabel . '</label></th><td ';
-				
+
 							if ( !empty( $linkrsstooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linkrsstooltip . '"';
 							}
-				
+
 							$output .= '><input ';
-				
+
 							if ( 'required' == $showaddlinkrss ) {
 								$requiredtext = ' required';
 							} else {
 								$requiredtext = '';
 							}
-				
+
 							$output .= 'data-validation="length' . $requiredtext . '" data-validation-length="max1024" data-validation-error-msg-required="' . esc_html__( 'Required field, 1-1024 chars', 'link-library' ) . '" ';
-				
+
 							$output .= ' type="text" name="link_rss" id="link_rss" value="' . ( isset( $captureddata['link_rss'] ) ? esc_html( stripslashes( $captureddata['link_rss'] ), '1') : '' ) . "\" /></td></tr>\n";
 						}
 					break;
@@ -442,7 +442,7 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 
 						$link_categories_query_args = array( 'hide_empty' => false, 'taxonomy' => $generaloptions['cattaxonomy'] );
 						$link_categories_query_args['parent'] = 0;
-						
+
 						if ( !empty( $include_links_array ) ) {
 							$link_categories_query_args['include'] = $include_links_array;
 						}
@@ -523,7 +523,7 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 							}
 						}
 					break;
-					case 6: 	//------------------ Link Tags --------------------   
+					case 6: 	//------------------ Link Tags --------------------
 						$link_tags_query_args = array( 'hide_empty' => false, 'taxonomy' => $generaloptions['tagtaxonomy'] );
 						if ( !empty( $include_links_array ) ) {
 							$link_tags_query_args['include'] = explode( ',', $libraryoptions['addlinktaglistoverride'] );
@@ -594,219 +594,220 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 							}
 						}
 					break;
-					case 7: 	//------------------ Link Description --------------------   
+					case 7: 	//------------------ Link Description --------------------
 						if ( 'show' == $showaddlinkdesc || 'required' == $showaddlinkdesc ) {
 							if ( empty( $linkdesclabel ) ) {
 								$linkdesclabel = esc_html__( 'Link description', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th><label for="link_description">' . $linkdesclabel . '</label></th><td ';
-				
+
 							if ( !empty( $linkdesctooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linkdesctooltip . '"';
 							}
-				
+
 							$output .= '><input ';
-				
+
 							if ( 'required' == $showaddlinkdesc ) {
 								$requiredtext = ' required';
 							} else {
 								$requiredtext = '';
 							}
-				
+
 							$output .= 'data-validation="length' . $requiredtext . '" data-validation-length="max1024" data-validation-error-msg-required="' . esc_html__( 'Required field, 1-1024 chars', 'link-library' ) . '" ';
-				
+
 							$output .= ' type="text" name="link_description" id="link_description" value="' . ( isset( $captureddata['link_description'] ) ? esc_html( stripslashes( $captureddata['link_description'] ), '1' ) : '' ) . "\" /></td></tr>\n";
 						}
 					break;
-					case 8: 	//------------------ Link Large Description --------------------   
+					case 8: 	//------------------ Link Large Description --------------------
 						if ( 'show' == $showuserlargedescription || 'required' == $showuserlargedescription ) {
 							if ( empty( $linklargedesclabel ) ) {
 								$linklargedesclabel = esc_html__( 'Large description', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th style="vertical-align: top"><label for="link_textfield">' . $linklargedesclabel . '</label></th><td ';
-				
+
 							if ( !empty( $largedesctooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $largedesctooltip . '"';
 							}
-				
+
 							$output .= '><textarea ';
-				
+
 							if ( 'required' == $showuserlargedescription ) {
 								$output .= 'data-validation="required" data-validation-error-msg-required="' . esc_html__( 'Required field', 'link-library' ) . '" ';
 							}
-				
-							$output .= ' name="link_textfield" id="link_textfield" cols="66">' . ( isset( $captureddata['link_textfield'] ) ? esc_html( stripslashes( $captureddata['link_textfield'] ), '1' ) : '' ) . "</textarea></td></tr>\n";
+
+							$link_textfield_clean = str_replace( array( '[', ']' ), '', $captureddata['link_textfield'] );
+							$output .= ' name="link_textfield" id="link_textfield" cols="66">' . ( isset( $captureddata['link_textfield'] ) ? esc_html( stripslashes( $link_textfield_clean ), '1' ) : '' ) . "</textarea></td></tr>\n";
 						}
 					break;
-					case 9: 	//------------------ Link Notes --------------------   
+					case 9: 	//------------------ Link Notes --------------------
 						if ( 'show' == $showaddlinknotes || 'required' == $showaddlinknotes) {
 							if ( empty( $linknoteslabel ) ) {
 								$linknoteslabel = esc_html__( 'Link notes', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th><label for="link_notes">' . $linknoteslabel . '</label></th><td ';
-				
+
 							if ( !empty( $linknotestooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linknotestooltip . '"';
 							}
-				
+
 							$output .= '>';
-				
+
 							if ( !$usetextareaforusersubmitnotes || empty( $usetextareaforusersubmitnotes ) ) {
 								$output .= '<input ';
-				
+
 								if ( 'required' == $showaddlinknotes ) {
 									$output .= 'data-validation="required" data-validation-error-msg-required="' . esc_html__( 'Required field', 'link-library' ) . '" ';
 								}
-				
+
 								$output .= 'type="text" name="link_notes" id="link_notes" value="';
 							} elseif ( $usetextareaforusersubmitnotes ) {
 								$output .= '<textarea ';
-				
+
 								if ( 'required' == $showaddlinknotes ) {
 									$output .= 'data-validation="required" data-validation-error-msg-required="' . esc_html__( 'Required field', 'link-library' ) . '" ';
 								}
-				
+
 								$output .= 'name="link_notes" id="link_notes">';
 							}
-				
+
 							$output .= ( isset( $captureddata['link_notes'] ) ? esc_html( stripslashes( $captureddata['link_notes'] ), '1' ) : '' );
-				
+
 							if ( !$usetextareaforusersubmitnotes || empty( $usetextareaforusersubmitnotes ) ) {
 								$output .= '" />';
 							} elseif ( $usetextareaforusersubmitnotes ) {
 								$output .= '</textarea>';
 							}
-				
+
 							$output .= "</td></tr>\n";
 						}
 					break;
-					case 10: 	//------------------ Link Image --------------------   
+					case 10: 	//------------------ Link Image --------------------
 						if ( 'show' == $showaddlinkimage || 'required' == $showaddlinkimage ) {
 							if ( empty( $linkimagelabel ) ) {
 								$linkimagelabel = esc_html__( 'Link Image (jpg, jpeg, png)', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th><label for="linkimage">' . $linkimagelabel . '</label></th><td ';
-				
+
 							if ( !empty( $linkimagetooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linkimagetooltip . '"';
 							}
-				
+
 							$output .= '>';
 							$output .= '<input type="file" name="linkimage" id="linkimage">';
-				
+
 							$output .= "</td></tr>\n";
 						}
 					break;
-					case 11: 	//------------------ Reciprocal Link --------------------   
+					case 11: 	//------------------ Reciprocal Link --------------------
 						if ( 'show' == $showaddlinkreciprocal || 'required' == $showaddlinkreciprocal) {
 							if ( empty( $linkreciprocallabel ) ) {
 								$linkreciprocallabel = esc_html__( 'Reciprocal Link', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th><label for="ll_reciprocal">' . $linkreciprocallabel . '</label></th><td ';
-				
+
 							if ( !empty( $linkreciptooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linkreciptooltip . '"';
 							}
-				
+
 							$output .= '><input ';
-				
+
 							if ( 'required' == $showaddlinkreciprocal ) {
 								$requiredtext = ' required url';
 							} else {
 								$requiredtext = '';
 							}
-				
+
 							$output .= 'data-validation="length' . $requiredtext . '" data-validation-length="max1024" data-validation-error-msg-required="' . esc_html__( 'Required field, 1-1024 chars', 'link-library' ) . '" ';
-				
+
 							$output .= 'type="text" name="ll_reciprocal" id="ll_reciprocal" value="' . ( isset( $captureddata['ll_reciprocal'] ) ? esc_attr(stripslashes($captureddata['ll_reciprocal']), '1') : $linkaddrdefvalue ) . "\" /></td></tr>\n";
 						}
 					break;
-					case 12: 	//------------------ Secondary Address --------------------  
+					case 12: 	//------------------ Secondary Address --------------------
 						if ( 'show' == $showaddlinksecondurl || 'required' == $showaddlinksecondurl) {
 							if ( empty( $linksecondurllabel ) ) {
 								$linksecondurllabel = esc_html__( 'Secondary Address', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th><label for="ll_secondwebaddr">' . $linksecondurllabel . '</label></th><td ';
-				
+
 							if ( !empty( $linksecondtooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linksecondtooltip . '"';
 							}
-				
+
 							$output .= '><input ';
-				
+
 							if ( 'required' == $showaddlinksecondurl ) {
 								$requiredtext = ' required';
 							} else {
 								$requiredtext = '';
 							}
-				
+
 							$output .= 'data-validation="length' . $requiredtext . '" data-validation-length="max1024" data-validation-error-msg-required="' . esc_html__( 'Required field', 'link-library' ) . '" ';
-				
+
 							$output .= 'type="text" name="ll_secondwebaddr" id="ll_secondwebaddr" value="' . ( isset( $captureddata['ll_secondwebaddr'] ) ? esc_html( stripslashes( $captureddata['ll_secondwebaddr'] ), '1' ) : $linkaddrdefvalue ) . "\" /></td></tr>\n";
 						}
 					break;
-					case 13: 	//------------------ Link Telephone --------------------  
+					case 13: 	//------------------ Link Telephone --------------------
 						if ( 'show' == $showaddlinktelephone || 'required' == $showaddlinktelephone) {
 							if ( empty( $linktelephonelabel ) ) {
 								$linktelephonelabel = esc_html__( 'Telephone', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th><label for="ll_telephone">' . $linktelephonelabel . '</label></th><td ';
-				
+
 							if ( !empty( $linktelephonetooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linktelephonetooltip . '"';
 							}
-				
+
 							$output .= '><input ';
-				
+
 							if ( 'required' == $showaddlinktelephone ) {
 								$requiredtext = ' required';
 							} else {
 								$requiredtext = '';
 							}
-				
+
 							$output .= 'data-validation="length' . $requiredtext . '" data-validation-length="max128" data-validation-error-msg-required="' . esc_html__( 'Required field', 'link-library' ) . '" ';
-				
+
 							$output .= 'type="text" name="ll_telephone" id="ll_telephone" value="' . ( isset( $captureddata['ll_telephone'] ) ? esc_html( stripslashes( $captureddata['ll_telephone'] ), '1' ) : '' ) . "\" /></td></tr>\n";
 						}
 					break;
-					case 14: 	//------------------ Link E-mail --------------------  
+					case 14: 	//------------------ Link E-mail --------------------
 						if ( 'show' == $showaddlinkemail || 'required' == $showaddlinkemail ) {
 							if ( empty( $linkemaillabel ) ) {
 								$linkemaillabel = esc_html__( 'E-mail', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th><label for="ll_email">' . $linkemaillabel . '</label></th><td ';
-				
+
 							if ( !empty( $linkemailtooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linkemailtooltip . '"';
 							}
-				
+
 							$output .= '><input ';
-				
+
 							if ( 'required' == $showaddlinkemail ) {
 								$requiredtext = ' required';
 							} else {
 								$requiredtext = '';
 							}
-				
+
 							$output .= 'data-validation="email length' . $requiredtext . '" data-validation-length="max128" data-validation-error-msg-required="' . esc_html__( 'Required field, proper e-mail, 1-128 chars', 'link-library' ) . '" ';
-				
+
 							$output .= 'type="text" name="ll_email" id="ll_email" value="' . ( isset( $captureddata['ll_email'] ) ? esc_html( stripslashes( $captureddata['ll_email'] ), '1' ) : '' ) . "\" /></td></tr>\n";
 						}
 					break;
-					case 15: 	//------------------ Link Submitter Name --------------------  
+					case 15: 	//------------------ Link Submitter Name --------------------
 						if ( 'show' == $showlinksubmittername || 'required' == $showlinksubmittername || is_user_logged_in() ) {
 							if ( empty( $linksubmitternamelabel ) ) {
 								$linksubmitternamelabel = esc_html__( 'Submitter Name', 'link-library' );
 							}
-				
+
 							$name_field_value = '';
 							if ( isset( $captureddata['ll_submittername'] ) ) {
 								$name_field_value = esc_html( stripslashes( $captureddata['ll_submittername'] ) );
@@ -814,37 +815,37 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 								$user_data = wp_get_current_user();
 								$name_field_value = $user_data->display_name;
 							}
-				
+
 							$output .= '<tr';
-				
+
 							if ( 'show' != $showlinksubmittername && 'required' != $showlinksubmittername ) {
 								$output .= ' style="display:none"';
 							}
 							$output .= '><th><label for="ll_submittername">' . $linksubmitternamelabel . '</label></th><td ';
-				
+
 							if ( !empty( $submitternametooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $submitternametooltip . '"';
 							}
-				
+
 							$output .= '><input ';
-				
+
 							if ( 'required' == $showlinksubmittername ) {
 								$requiredtext = ' required';
 							} else {
 								$requiredtext = '';
 							}
-				
+
 							$output .= 'data-validation="length' . $requiredtext . '" data-validation-length="max128" data-validation-error-msg-required="' . esc_html__( 'Required field, 1-128 chars', 'link-library' ) . '" ';
-				
+
 							$output .= 'type="text" name="ll_submittername" id="ll_submittername" value="' . $name_field_value . "\" /></td></tr>\n";
 						}
 					break;
-					case 16: 	//------------------ Link Submitter E-mail --------------------  
+					case 16: 	//------------------ Link Submitter E-mail --------------------
 						if ( 'show' == $showaddlinksubmitteremail || 'required' == $showaddlinksubmitteremail || is_user_logged_in()) {
 							if ( empty( $linksubmitteremaillabel ) ) {
 								$linksubmitteremaillabel = esc_html__( 'Submitter E-mail', 'link-library' );
 							}
-				
+
 							$email_field_value = '';
 							if ( isset( $captureddata['ll_submitteremail'] ) ) {
 								$email_field_value = esc_html( stripslashes( $captureddata['ll_submitteremail'] ) );
@@ -852,66 +853,66 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 								$user_data = wp_get_current_user();
 								$email_field_value = $user_data->user_email;
 							}
-				
+
 							$output .= '<tr';
-				
+
 							if ( 'show' != $showaddlinksubmitteremail && 'required' != $showaddlinksubmitteremail ) {
 								$output .= ' style="display:none"';
 							}
 							$output .= '><th><label for="ll_submitteremail">' . $linksubmitteremaillabel . '</label></th><td ';
-				
+
 							if ( !empty( $submitteremailtooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $submitteremailtooltip . '"';
 							}
-				
+
 							$output .= '><input ';
-				
+
 							if ( 'required' == $showaddlinksubmitteremail ) {
 								$requiredtext = ' required';
 							} else {
 								$requiredtext = '';
 							}
-				
+
 							$output .= 'data-validation="email length' . $requiredtext . '" data-validation-length="max128" data-validation-error-msg-required="' . esc_html__( 'Required field, 1-128 chars', 'link-library' ) . '" ';
-				
+
 							$output .= 'type="text" name="ll_submitteremail" id="ll_submitteremail" value="' . $email_field_value . "\" /></td></tr>\n";
 						}
 					break;
-					case 17: 	//------------------ Link Submitter Comment --------------------  
+					case 17: 	//------------------ Link Submitter Comment --------------------
 						if ( 'show' == $showlinksubmittercomment || 'required' == $showlinksubmittercomment) {
 							if ( empty( $linksubmittercommentlabel ) ) {
 								$linksubmittercommentlabel = esc_html__( 'Submitter Comment', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th style="vertical-align: top;"><label for="ll_submittercomment">' . $linksubmittercommentlabel . '</label></th><td ';
-				
+
 							if ( !empty( $submittercommenttooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $submittercommenttooltip . '"';
 							}
-				
+
 							$output .= '><textarea ';
-				
+
 							if ( 'required' == $showlinksubmittercomment ) {
 								$output .= 'data-validation="required" data-validation-error-msg-required="' . esc_html__( 'Required field', 'link-library' ) . '" ';
 							}
-				
+
 							$output .= 'name="ll_submittercomment" id="ll_submittercomment" cols="38">' . ( isset( $captureddata['ll_submittercomment'] ) ? esc_html( stripslashes( $captureddata['ll_submittercomment']), '1' ) : '' ) . "</textarea></td></tr>\n";
 						}
 					break;
-					case 18: 	//------------------ Captcha Question --------------------  
+					case 18: 	//------------------ Captcha Question --------------------
 						if ( $showcaptcha && !is_user_logged_in() ) {
 							$output .= apply_filters( 'link_library_generate_captcha', '' );
 						}
-				
+
 						if ( 'show' == $showcustomcaptcha && !is_user_logged_in() ) {
 							if ( empty( $customcaptchaquestion ) ) {
 								$customcaptchaquestion = esc_html__( 'Is boiling water hot or cold?', 'link-library' );
 							}
-				
+
 							$output .= '<tr><th style="vertical-align: top;"><label for="ll_customcaptchaanswer">' . $customcaptchaquestion . '</label></th><td><input data-validation="required" data-validation-error-msg-required="' . esc_html__( 'Required field', 'link-library' ) . '" type="text" name="ll_customcaptchaanswer" id="ll_customcaptchaanswer" value="' . (isset( $captureddata['ll_customcaptchaanswer'] ) ? esc_html( stripslashes( $captureddata['ll_customcaptchaanswer'] ), '1' ) : '' ) . "\" /></td></tr>\n";
 						}
 					break;
-					case 19: 	//------------------ Link Reference --------------------  
+					case 19: 	//------------------ Link Reference --------------------
 						if ( 'show' == $showlinkreferencelist || 'required' == $showlinkreferencelist) {
 							$link_categories_query_args = array( 'taxonomy' => $generaloptions['cattaxonomy'] );
 
@@ -970,7 +971,7 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 							$post_array = array();
 							foreach ( $link_categories as $link_category ) {
 								$link_query_args = array( 'post_type' => 'link_library_links', 'posts_per_page' => -1 );
-				
+
 								if ( !$combineresults ) {
 									$link_query_args['tax_query'][] =
 										array(
@@ -978,28 +979,28 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 											'field'    => 'term_id',
 											'terms'    => $link_category->term_id,
 											'include_children' => false
-				
+
 										);
 									if ( sizeof( $link_query_args['tax_query'] ) > 1 ) {
 										$link_query_args['tax_query']['relation'] = 'AND';
 									}
 								}
-				
+
 								if ( !empty( $taglist_cpt ) || ( isset( $_GET['link_tags'] ) && !empty( $_GET['link_tags'] ) ) ) {
-				
+
 									$tag_array = array();
-				
+
 									if ( ( isset( $_GET['link_tags'] ) && !empty( $_GET['link_tags'] ) ) ) {
 										$tag_array = explode( '.', $_GET['link_tags'] );
 									} elseif( !empty( $taglist_cpt ) ) {
 										$tag_array = explode( ',', $taglist_cpt );
 									}
-				
+
 									// YL: Make this an option
 									if ( !empty( $tag_array ) ) {
 										$showlinksonclick = false;
 									}
-				
+
 									if ( isset( $_GET['link_tags'] ) && !empty( $_GET['link_tags'] ) ) {
 										$link_query_args['tax_query'][] = array(
 											'taxonomy' => $generaloptions['tagtaxonomy'],
@@ -1013,25 +1014,25 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 											'terms' => $tag_array,
 										);
 									}
-				
+
 									if ( sizeof( $link_query_args['tax_query'] ) > 1 ) {
 										$link_query_args['tax_query']['relation'] = 'AND';
 									}
 								}
-				
+
 								if ( !empty( $excludetaglist_cpt ) ) {
-				
+
 									$exclude_tag_array = array();
-				
+
 									if( !empty( $excludetaglist_cpt ) ) {
 										$exclude_tag_array = explode( ',', $excludetaglist_cpt );
 									}
-				
+
 									// YL: Make this an option
 									if ( !empty( $exclude_tag_array ) ) {
 										$showlinksonclick = false;
 									}
-				
+
 									if ( !empty( $excludetaglist_cpt ) ) {
 										$link_query_args['tax_query'][] = array(
 											'taxonomy' => $generaloptions['tagtaxonomy'],
@@ -1040,32 +1041,32 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 											'operator' => 'NOT IN'
 										);
 									}
-				
+
 									if ( sizeof( $link_query_args['tax_query'] ) > 1 ) {
 										$link_query_args['tax_query']['relation'] = 'AND';
 									}
 								}
-				
+
 								if ( !empty( $singlelinkid ) && intval( $singlelinkid ) ) {
 									$link_query_args['p'] = $singlelinkid;
 								}
-				
+
 								$link_query_args['post_status'] = array( 'publish' );
-				
+
 								if ( $showuserlinks ) {
 									$link_query_args['post_status'][] = 'pending';
 								}
-				
+
 								if ( $showinvisible || ( $showinvisibleadmin && $linkeditoruser ) ) {
 									$link_query_args['post_status'][] = 'draft';
 								}
-				
+
 								if ( $showscheduledlinks ) {
 									$link_query_args['post_status'][] = 'future';
 								}
-																			
+
 								$link_query_args['orderby']['title'] = 'ASC';
-				
+
 								$the_link_query = new WP_Query( $link_query_args );
 
 								if ( $the_link_query->have_posts() ) {
@@ -1073,15 +1074,15 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 										$the_link_query->the_post();
 										$post_array[get_the_ID()] = get_the_title();
 									}
-								}								
+								}
 							}
 
 							$output .= '<tr><th style="vertical-align: top;"><label for="ll_linkreference">' . $linkreferencelabel . '</label></th><td ';
-					
+
 							if ( !empty( $linkreferencetooltip ) ) {
 								$output .= 'class="lltooltip" title="' . $linkreferencetooltip . '"';
 							}
-				
+
 							$output .= '>';
 
 							if ( !empty( $post_array ) ) {
@@ -1103,7 +1104,7 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 							$output .= '</td></tr>';
 						}
 					break;
-					case 20: 	//------------------ Custom Fields --------------------  
+					case 20: 	//------------------ Custom Fields --------------------
 					case 21:
 					case 22:
 					case 23:
@@ -1115,28 +1116,28 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 						$tooltipvar = 'customurl' . $customurlfieldid . 'tooltip';
 
 						if ( $$fieldactivevar ) {
-							if ( 'show' == $$displayvar || 'required' == $$displayvar) {					
+							if ( 'show' == $$displayvar || 'required' == $$displayvar) {
 								$output .= '<tr><th><label for="ll_customurl' . $customurlfieldid . '">' . $$labelvar . '</label></th><td ';
-					
+
 								if ( !empty( $$tooltipvar ) ) {
 									$output .= 'class="lltooltip" title="' . $$tooltipvar . '"';
 								}
-					
+
 								$output .= '><input ';
-					
+
 								if ( 'required' == $$displayvar ) {
 									$requiredtext = ' required url';
 								} else {
 									$requiredtext = '';
 								}
-					
+
 								$output .= 'data-validation="length' . $requiredtext . '" data-validation-length="max1024" data-validation-error-msg-required="' . esc_html__( 'Required field, 1-1024 chars', 'link-library' ) . '" ';
-					
+
 								$output .= 'type="text" name="ll_customurl' . $customurlfieldid . '" id="ll_customurl' . $customurlfieldid . '" value="' . ( isset( $captureddata['ll_customurl' . $customurlfieldid] ) ? esc_html(stripslashes($captureddata['ll_customurl' . $customurlfieldid]), '1') : $linkaddrdefvalue ) . "\" /></td></tr>\n";
 							}
 						}
 					break;
-					case 25: 	//------------------ Custom Fields --------------------  
+					case 25: 	//------------------ Custom Fields --------------------
 					case 26:
 					case 27:
 					case 28:
@@ -1148,28 +1149,28 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 						$tooltipvar = 'customtext' . $customtextfieldid . 'tooltip';
 
 						if ( $$fieldactivevar ) {
-							if ( 'show' == $$displayvar || 'required' == $$displayvar) {					
+							if ( 'show' == $$displayvar || 'required' == $$displayvar) {
 								$output .= '<tr><th><label for="ll_customtext' . $customtextfieldid . '">' . $$labelvar . '</label></th><td ';
-					
+
 								if ( !empty( $$tooltipvar ) ) {
 									$output .= 'class="lltooltip" title="' . $$tooltipvar . '"';
 								}
-					
+
 								$output .= '><input ';
-					
+
 								if ( 'required' == $$displayvar ) {
 									$requiredtext = ' required ';
 								} else {
 									$requiredtext = '';
 								}
-					
+
 								$output .= 'data-validation="length' . $requiredtext . '" data-validation-length="max1024" data-validation-error-msg-required="' . esc_html__( 'Required field, 1-1024 chars', 'link-library' ) . '" ';
-					
+
 								$output .= 'type="text" name="ll_customtext' . $customtextfieldid . '" id="ll_customtext' . $customtextfieldid . '" value="' . ( isset( $captureddata['ll_customtext' . $customtextfieldid] ) ? sanitize_text_field(stripslashes($captureddata['ll_customtext' . $customtextfieldid])) : '' ) . "\" /></td></tr>\n";
 							}
 						}
 					break;
-					case 30: 	//------------------ Custom Fields --------------------  
+					case 30: 	//------------------ Custom Fields --------------------
 					case 31:
 					case 32:
 					case 33:
@@ -1181,15 +1182,15 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 						$tooltipvar = 'customlist' . $customlistfieldid . 'tooltip';
 
 						if ( $$fieldactivevar ) {
-							if ( 'show' == $$displayvar || 'required' == $$displayvar) {					
+							if ( 'show' == $$displayvar || 'required' == $$displayvar) {
 								$output .= '<tr><th><label for="ll_customlist' . $customlistfieldid . '">' . $$labelvar . '</label></th><td ';
-					
+
 								if ( !empty( $$tooltipvar ) ) {
 									$output .= 'class="lltooltip" title="' . $$tooltipvar . '"';
 								}
-					
+
 								$output .= '>';
-								
+
 								$output .= '<select name="ll_customlist' . $customlistfieldid . '" id="ll_customlist' . $customlistfieldid . '"';
 
 								if ( 'required' == $$displayvar ) {
@@ -1205,7 +1206,7 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 										$output .= '<option ' . selected( $index, ( isset( $captureddata['ll_customlist' . $customlistfieldid] ) ? $captureddata['ll_customlist' . $customlistfieldid] : '' ), false ) . ' value="' . $index . '">' . $list_value . '</option>';
 									}
 								}
-								
+
 								$output .= '</select>';
 							}
 						}

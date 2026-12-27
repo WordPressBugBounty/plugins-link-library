@@ -44,11 +44,13 @@ function RenderLinkLibrarySearchForm( $libraryoptions ) {
 	}
 
 	if ( isset( $_GET['link_price'] ) && !empty( $_GET['link_price'] ) ) {
-		$output .= '<input type="hidden" name="link_price" value="' . esc_html( sanitize_text_field( $_GET['link_price'] ) ) . '" />';
+		$link_price_clean = str_replace( array( '[', ']' ), '', $_GET['link_price'] );
+		$output .= '<input type="hidden" name="link_price" value="' . esc_html( sanitize_text_field( $link_price_clean ) ) . '" />';
 	}
 
 	if ( isset( $_GET['link_tags'] ) && !empty( $_GET['link_tags'] ) ) {
-		$output .= '<input type="hidden" name="link_tags" value="' . esc_html( sanitize_text_field( $_GET['link_tags'] ) ) . '" />';
+		$link_tags_clean = str_replace( array( '[', ']' ), '', $_GET['link_tags'] );
+		$output .= '<input type="hidden" name="link_tags" value="' . esc_html( sanitize_text_field( $link_tags_clean ) ) . '" />';
 	}
 
 	$output .= "<input type='submit' id='searchbutton' value='" . $searchlabel . "' />";
