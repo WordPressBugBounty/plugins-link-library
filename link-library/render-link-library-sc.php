@@ -639,7 +639,12 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 		}
 
 		if ( isset( $AJAXcatid ) && !empty( $AJAXcatid ) ) {
-			$link_categories_query_args['include'] = $AJAXcatid;
+			if ( is_int( $AJAXcatid ) ) {
+				$link_categories_query_args['include'] = $AJAXcatid;
+			} else {
+				$cat_term = get_term_by( 'slug', $AJAXcatid, $generaloptions['cattaxonomy'] );
+				$link_categories_query_args['include'] = $cat_term->id;
+			}
 		} elseif ( empty( $link_categories_query_args['slug'] ) ) {
 			$no_sub_cat = true;
 			if ( !empty( $link_categories_query_args['include'] ) ) {
