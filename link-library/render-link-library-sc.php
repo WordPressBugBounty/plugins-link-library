@@ -766,6 +766,14 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 			}
 		}
 
+		if ( $pagination && ( 'AJAX' == $showonecatmode || empty( $showonecatmode ) ) ) {
+			if ( empty( $loadingicon ) ) {
+				$loadingicon = '/icons/Ajax-loader.gif';
+			}
+
+			$output .= "<div class='contentLoading' id='contentLoading" . $settings . "' style='display: none;'><img src='" . plugins_url( $loadingicon, __FILE__ ) . "' alt='Loading data, please wait...'></div>\n";
+		}
+
 		if ( $level == 0 && !$suppresslinksdiv ) {
 			$output .= "<div id='linklist" . $settings . "' class='linklist";
 
