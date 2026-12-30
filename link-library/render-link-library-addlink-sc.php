@@ -637,8 +637,13 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 								$output .= 'data-validation="required" data-validation-error-msg-required="' . esc_html__( 'Required field', 'link-library' ) . '" ';
 							}
 
-							$link_textfield_clean = str_replace( array( '[', ']' ), '', $captureddata['link_textfield'] );
-							$output .= ' name="link_textfield" id="link_textfield" cols="66">' . ( isset( $captureddata['link_textfield'] ) ? esc_html( stripslashes( $link_textfield_clean ), '1' ) : '' ) . "</textarea></td></tr>\n";
+							if ( isset( $captureddata['link_textfield'] ) ) {
+								$link_textfield_clean = str_replace( array( '[', ']' ), '', $captureddata['link_textfield'] );
+							} else {
+								$link_textfield_clean = '';
+							}
+
+							$output .= ' name="link_textfield" id="link_textfield" cols="66">' . esc_html( stripslashes( $link_textfield_clean ) ) . "</textarea></td></tr>\n";
 						}
 					break;
 					case 9: 	//------------------ Link Notes --------------------
@@ -673,7 +678,13 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 								$output .= 'name="link_notes" id="link_notes">';
 							}
 
-							$output .= ( isset( $captureddata['link_notes'] ) ? esc_html( stripslashes( $captureddata['link_notes'] ), '1' ) : '' );
+							if ( isset( $captureddata['link_notes'] ) ) {
+								$link_notes_clean = str_replace( array( '[', ']' ), '', $captureddata['link_notes'] );
+							} else {
+								$link_notes_clean = '';
+							}
+
+							$output .= esc_html( stripslashes( $link_notes_clean ) );
 
 							if ( !$usetextareaforusersubmitnotes || empty( $usetextareaforusersubmitnotes ) ) {
 								$output .= '" />';
@@ -896,7 +907,13 @@ function RenderLinkLibraryAddLinkForm( $LLPluginClass, $generaloptions, $library
 								$output .= 'data-validation="required" data-validation-error-msg-required="' . esc_html__( 'Required field', 'link-library' ) . '" ';
 							}
 
-							$output .= 'name="ll_submittercomment" id="ll_submittercomment" cols="38">' . ( isset( $captureddata['ll_submittercomment'] ) ? esc_html( stripslashes( $captureddata['ll_submittercomment']), '1' ) : '' ) . "</textarea></td></tr>\n";
+							if ( isset( $captureddata['ll_submittercomment'] ) ) {
+								$link_submitter_comments_clean = str_replace( array( '[', ']' ), '', $captureddata['ll_submittercomment'] );
+							} else {
+								$link_submitter_comments_clean = '';
+							}
+
+							$output .= 'name="ll_submittercomment" id="ll_submittercomment" cols="38">' . esc_html( stripslashes( $link_submitter_comments_clean ) ) . "</textarea></td></tr>\n";
 						}
 					break;
 					case 18: 	//------------------ Captcha Question --------------------

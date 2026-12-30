@@ -4,7 +4,7 @@ Donate link: https://ylefebvre.github.io/wordpress-plugins/link-library/
 Tags: link, list, directory, page, library
 Requires at least: 5.9
 Tested up to: 7.2
-Stable tag: 7.10.12
+Stable tag: 7.10.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,8 +52,11 @@ Further configuration is available under the Link Library Settings panel.
 
 == Changelog ==
 
+= 7.10.13 =
+* Fixed potential security issues - Reported by Aaron - WellKnown (wellknown.info)
+
 = 7.10.12 =
-* Fixed potential security issues
+* Fixed potential security issues - Reported by Aaron - WellKnown (wellknown.info)
 
 = 7.10.11 =
 * Fix for pagination AJAX mode
