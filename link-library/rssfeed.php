@@ -89,14 +89,14 @@ function link_library_generate_rss_feed () {
             $the_link_query->the_post();
 
             $link_url = get_post_meta( get_the_ID(), 'link_url', true );
-            $link_description = get_post_meta( get_the_ID(), 'link_description', true );          
+            $link_description = get_post_meta( get_the_ID(), 'link_description', true );
 
             if ( 'updated_date' == $options['rss_item_date_source'] ) {
-                $link_updated = get_post_meta( get_the_ID(), 'link_updated', true );    
+                $link_updated = get_post_meta( get_the_ID(), 'link_updated', true );
             } elseif( 'pub_date' == $options['rss_item_date_source'] ) {
                 $link_updated = get_post_time();
             }
-            
+
             $human_date = date( "Y-m-d H:i", $link_updated );
 
             $link_categories = wp_get_post_terms( get_the_ID(), $genoptions['cattaxonomy'] );
@@ -130,7 +130,7 @@ function link_library_generate_rss_feed () {
 
 	if ( $options['publishrssfeed'] ) {
         header( 'Content-Type: '. feed_content_type('rss') . '; charset=' . get_option('blog_charset') );
-        print( esc_html( $rss->getFeed() ) );    
+        print( $rss->getFeed() );
     } else {
         header( 'Location: ' . home_url() );
     }

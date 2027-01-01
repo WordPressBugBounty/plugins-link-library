@@ -2186,7 +2186,6 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 															}
 
 															$current_cat_output .= '</div><!-- RSS Chunk -->';
-															$current_cat_output .= '<br />';
 														}
 
 														$current_cat_output .= '</div><!-- RSS Results -->';

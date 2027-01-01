@@ -4,7 +4,7 @@ Donate link: https://ylefebvre.github.io/wordpress-plugins/link-library/
 Tags: link, list, directory, page, library
 Requires at least: 5.9
 Tested up to: 7.2
-Stable tag: 7.11
+Stable tag: 7.11.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,12 @@ In addition to specifying a library, categories to be displayed can be specified
 Further configuration is available under the Link Library Settings panel.
 
 == Changelog ==
+
+= 7.11.2 =
+* Removed unnecessary line break after inline RSS feed items
+
+= 7.11.1 =
+* Fixes to Link Library RSS feed to restore functionality
 
 = 7.11 =
 * Fix for showing categories using permalinks in separate pages
